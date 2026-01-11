@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Birthday, Nimra!</title>
+<style>
+  /* Reset & Basics */
+  * {
+    box-sizing: border-box;
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #d63384;
+    display: flex;
+    flex-direction: column; /* Stack children vertically */
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #fceaff 0%, #ffe4f0 100%);
+    transition: background 0.5s ease, color 0.5s ease;
+    position: relative; /* For dark mode toggle button position */
+  }
+  body.dark-mode {
+    background: linear-gradient(135deg, #330022, #440033, #220011);
+    color: #f7c2d9;
+  }
+
+  .container {
+    width: 90vw;
+    max-width: 700px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    box-shadow: 0 8px 30px rgba(255, 20, 147, 0.2);
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: background 0.5s ease, box-shadow 0.5s ease;
+    text-align: center; /* Center text */
+  }
+  body.dark-mode .container {
+    background: rgba(51, 0, 34, 0.85);
+    box-shadow: 0 8px 30px rgba(255, 20, 147, 0.8);
+  }
+
+  h1, h2 {
+    margin: 0 0 1rem;
+    font-weight: 700;
+    text-shadow: 1px 1px 3px #ffc1de;
+    transition: text-shadow 0.5s ease;
+  }
+  body.dark-mode h1, body.dark-mode h2 {
+    text-shadow: 0 0 10px #ff69b4;
+  }
+
+  p {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    color: #a71d65;
+    transition: color 0.5s ease;
+  }
+  body.dark-mode p {
+    color: #f7c2d9;
+  }
+
+  input {
+    width: calc(100% - 30px);
+    max-width: 350px;
+    padding: 15px 12px;
+    margin: 10px auto;
+    border: 2px solid #ff85b8;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    color: #d63384;
+    font-weight: 500;
+    background-color: #fff0f6;
+    transition: border-color 0.3s ease, background-color 0.5s ease, color 0.5s ease;
+    display: block;
+  }
+  input::placeholder {
+    color: #d77aa9;
+  }
+  input:focus {
+    outline: none;
+    border-color: #ff1493;
+    box-shadow: 0 0 10px #ff1493aa;
+  }
+  body.dark-mode input {
+    background-color: #552244;
+    color: #f7c2d9;
+    border-color: #ff69b4; /* Important: border color changes in dark mode */
+  }
+  body.dark-mode input::placeholder {
+    color: #e89ccd;
+  }
+
+  button {
+    background: #ff1493;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 6px 15px rgba(255, 20, 147, 0.5);
+    transition: background 0.3s ease, transform 0.2s ease;
+    margin: 0 auto;
+    display: block;
+  }
+  button:hover {
+    background: #c3006e;
+    transform: scale(1.05);
+  }
+  body.dark-mode button {
+    background-color: #ff1493;
+    color: #fff0f6;
+    box-shadow: 0 4px 15px #ff1493cc;
+  }
+  body.dark-mode button:hover {
+    background-color: #d6006f;
+  }
+
+  button#darkModeToggle {
+    background: transparent;
+    color: #d63384;
+    box-shadow: none;
+    font-size: 1rem;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    position: absolute; /* top right corner */
+    top: 15px;
+    right: 15px;
+    transition: color 0.5s ease;
+  }
+  body.dark-mode button#darkModeToggle {
+    color: #f7c2d9;
+  }
+
+  .error {
+    color: #d93333;
+    font-weight: 600;
+    margin-top: 1rem;
+    display: none;
+    transition: color 0.5s ease;
+    text-align: center;
+  }
+  body.dark-mode .error {
+    color: #ff6f91;
+  }
+
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInSlide 1s ease forwards;
+  }
+  .page.active {
+    display: flex;
+  }
+  @keyframes fadeInSlide {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .countdown {
+    margin-top: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #ff1493;
+    text-shadow: 1px 1px 3px #ffc1de;
+    transition: color 0.5s ease;
+    text-align: center;
+  }
+  body.dark-mode .countdown {
+    color: #f7c2d9;
+    text-shadow: 0 0 8px #ff69b4;
+  }
+
+  .footer {
+    margin-top: auto;
+    font-size: 0.85rem;
+    color: #b3598c;
+    transition: color 0.5s ease;
+    text-align: center;
+  }
+  body.dark-mode .footer {
+    color: #e3a8cb;
+  }
+
+  /* Confetti canvas style */
+  #confetti-canvas {
+    pointer-events: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+  }
+
+  /* Responsive */
+  @media (max-width: 700px) {
+    .container {
+      padding: 2rem 1.5rem;
+      min-height: 70vh;
+    }
+    input {
+      max-width: 100%;
+    }
+    button {
+      width: 100%;
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+  <button id="darkModeToggle" aria-label="Toggle Dark Mode">Switch to Dark Mode</button>
+
+  <!-- Confetti Canvas -->
+    <canvas style="margin-top: 20px;" id="confetti-canvas"></canvas>
+
+  <div class="container" role="main">
+    <!-- Page 1: Login -->
+    <section id="loginPage" class="page active" aria-label="Login page">
+      <h1>Welcome to Your Birthday Surprise!</h1>
+      <p>Enter your birthday (DD MM YYYY) to unlock the magic.</p>
+      <input id="birthdayInput" type="text" placeholder="19 01 2006" aria-label="Birthday in DD MM YYYY" />
+      <button id="enterBtn">Enter</button>
+      <p class="error" id="errorMsg">Incorrect birthday. Try again!</p>
+    </section>
+
+    <!-- Page 2: Birthday Wish -->
+    <section id="wishPage" class="page" aria-label="Birthday wish page">
+      <h1>Happy Birthday, Nimra! 🎉</h1>
+      <p>Happy Birthday, Nimra My Love. On this special day, I just want you to know how deeply you are loved and appreciated. You bring warmth, peace, and meaning into my life in ways words can hardly capture. Your smile makes ordinary moments beautiful, and your presence makes everything feel right.May this year bring you happiness as genuine as your heart, success that matches your potential, and love that surrounds you in every step you take. I am grateful for you today and always.</p>
+      <div class="countdown" id="countdownTimer" aria-live="polite"></div>
+      <button id="nextQualitiesBtn">Next</button>
+    </section>
+
+    <!-- Page 3: Qualities -->
+    <section id="qualitiesPage" class="page" aria-label="Qualities page">
+      <h2>Your Amazing Qualities</h2>
+      <p> You possess a rare blend of warmth, sincerity, and emotional depth. You care deeply, speak thoughtfully, and have a natural ability to make people feel valued and understood. Your calm presence brings reassurance, your kindness leaves a lasting impression, and your strength quietly inspires those around you. You are genuine, loyal, and beautifully graceful in the way you carry yourself through every situation, which makes you truly unforgettable., and your heart is pure gold. I love how you always bring joy to everyone around you!</p>
+      <button id="nextPromisesBtn">Next</button>
+    </section>
+
+    <!-- Page 4: Promises -->
+    <section id="promisesPage" class="page" aria-label="Promises page">
+      <h2>My Promises to You</h2>
+      <p>I promise to make more beautiful memories together, always support you, and cherish every moment. You're my forever, Nimra!</p>
+      <p>I promise to always respect you and value your feelings in every situation. I promise to stand by you in difficult times and celebrate your happiness as my own. I promise to listen to you with patience, support your dreams, and protect your trust with honesty and loyalty. I promise to grow with you, learn from my mistakes, and choose you every day with the same love and commitment.</p>
+      <button id="nextFunnyBtn">Next</button>
+    </section>
+
+    <!-- Page 5: Funny Note -->
+    <section id="funnyPage" class="page" aria-label="Fun note page">
+      <h2>A Funny Note</h2>
+      <p>Hey Nimra, remember our little fights? Well, Please don’t fight with me, it genuinely scares me. Not because you’re wrong, but because your silent mode, angry eyes, and dramatic pauses are way too powerful for my weak heart. I promise to listen, behave, and even say sorry first if needed. Just smile a little while scolding me, so I can survive and continue loving you properly..</p>
+      <button id="nextEndBtn">Next</button>
+    </section>
+
+    <!-- Page 6: Love & End -->
+    <section id="endPage" class="page" aria-label="End page">
+      <h2>A Love Message from Me</h2>
+      <p>Dear Nimra, every day with you is a blessing. You are my safe place, my softest comfort, and my favorite thought in every quiet moment. When you smile, my heart feels lighter, and when you speak, everything else fades away. You make love feel simple, warm, and real. I adore the little things about you, the way you care, the way you understand me, and the way you make my world feel complete. I may not always have perfect words, but my heart knows one truth clearly: loving you is the best part of my life, and choosing you will always be easy.. I love you more than words can say. Happy Birthday, my love! ❤️</p>
+      <div class="footer">©____.sheikh2k04</div>
+    </section>
+  </div>
+
+  <!-- Embedded Audio Only -->
+  <audio id="birthdaySong" src="happy_birthday.m4a" controls loop></audio>
+
+<script>
+  const birthdayInput = document.getElementById('birthdayInput');
+  const enterBtn = document.getElementById('enterBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const darkModeToggle = document.getElementById('darkModeToggle');
+  const pages = {
+    login: document.getElementById('loginPage'),
+    wish: document.getElementById('wishPage'),
+    qualities: document.getElementById('qualitiesPage'),
+    promises: document.getElementById('promisesPage'),
+    funny: document.getElementById('funnyPage'),
+    end: document.getElementById('endPage'),
+  };
+
+  // Navigation Buttons
+  document.getElementById('nextQualitiesBtn').onclick = () => switchPage('qualities');
+  document.getElementById('nextPromisesBtn').onclick = () => switchPage('promises');
+  document.getElementById('nextFunnyBtn').onclick = () => switchPage('funny');
+  document.getElementById('nextEndBtn').onclick = () => switchPage('end');
+
+  function switchPage(pageKey) {
+    for (const key in pages) {
+      pages[key].classList.remove('active');
+    }
+    pages[pageKey].classList.add('active');
+  }
+
+  // Nimra's birthday to validate
+  const validBirthday = '19 01 2006';
+
+  enterBtn.onclick = () => {
+    const input = birthdayInput.value.trim();
+    if (input === validBirthday) {
+      errorMsg.style.display = 'none';
+      switchPage('wish');
+      startCountdown();
+      startConfetti();
+      const audio = document.getElementById('birthdaySong');
+      audio.play().catch(error => {
+        console.error('Audio play failed:', error);
+        // Optional: alert('Click the audio controls to play the song!');
+      });
+    } else {
+      errorMsg.style.display = 'block';
+    }
+  };
+
+  // Dark Mode Toggle
+  darkModeToggle.onclick = () => {
+    document.body.classList.toggle('dark-mode');
+    darkModeToggle.textContent = document.body.classList.contains('dark-mode') ? 
+      'Switch to Light Mode' : 'Switch to Dark Mode';
+  };
+
+  // Countdown Timer
+  function startCountdown() {
+    const countdownElem = document.getElementById('countdownTimer');
+    function updateTimer() {
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      let birthdayThisYear = new Date(`${currentYear}-01-19T00:00:00`);
+      let targetYear = currentYear;
+      if (now > birthdayThisYear) {
+        targetYear = currentYear + 1;
+        birthdayThisYear = new Date(`${targetYear}-01-19T00:00:00`);
+      }
+      const diffMs = birthdayThisYear - now;
+      if (diffMs <= 0) {
+        countdownElem.textContent = "Happy Birthday Nimra! 🎂🎉";
+        return;
+      }
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diffMs / (1000 * 60)) % 60);
+      const seconds = Math.floor((diffMs / 1000) % 60);
+      countdownElem.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s until your next birthday!`;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  }
+
+  // Confetti animation
+  function startConfetti() {
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = W;
+      canvas.height = H;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const confettiCount = 150;
+    const confettiColors = ['#ff1493', '#ff69b4', '#ff85b8', '#ffb6c1', '#d63384'];
+    const confetti = [];
+
+    function Confetto() {
+      this.x = Math.random() * W;
+      this.y = (Math.random() * H) - H;
+      this.r = (Math.random() * 6) + 4;
+      this.d = (Math.random() * confettiCount) + 10;
+      this.color = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      this.tilt = Math.floor(Math.random() * 10) - 10;
+      this.tiltAngle = 0;
+      this.tiltAngleIncremental = (Math.random() * 0.07) + 0.05;
+
+      this.draw = function () {
+        ctx.beginPath();
+        ctx.lineWidth = this.r / 2;
+        ctx.strokeStyle = this.color;
+        ctx.moveTo(this.x + this.tilt + (this.r / 4), this.y);
+        ctx.lineTo(this.x + this.tilt, this.y + this.tilt + (this.r / 4));
+        ctx.stroke();
+      };
+    }
+
+    function initConfetti() {
+      for (let i = 0; i < confettiCount; i++) {
+        confetti.push(new Confetto());
+      }
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      confetti.forEach(c => c.draw());
+      update();
+    }
+
+    function update() {
+      confetti.forEach(c => {
+        c.tiltAngle += c.tiltAngleIncremental;
+        c.y += (Math.cos(c.d) + 3 + c.r / 2) / 2;
+        c.x += Math.sin(c.d);
+        c.tilt = Math.sin(c.tiltAngle) * 15;
+
+        if (c.y > H) {
+          c.x = Math.random() * W;
+          c.y = -10;
+          c.tilt = Math.floor(Math.random() * 10) - 10;
+        }
+      });
+    }
+
+    initConfetti();
+    (function loop(){
+      draw(); 
+      requestAnimationFrame(loop);
+    })();
+  }
+</script>
+</body>
+</html>
